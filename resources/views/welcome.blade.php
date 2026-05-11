@@ -11,11 +11,12 @@
         html { scroll-behavior: smooth; }
     </style>
 </head>
-<body class="bg-white font-sans antialiased text-slate-900 selection:bg-blue-600 selection:text-white">
+<body x-data="{ open: false }" class="bg-white font-sans antialiased text-slate-900">
 
     <div class="flex min-h-screen">
         
-        <aside class="w-72 bg-white hidden lg:flex flex-col border-r border-slate-100 sticky top-0 h-screen z-50">
+        <aside :class="open ? 'translate-x-0' : '-translate-x-full'" class="fixed lg:static top-0 left-0 h-screen w-72 bg-white flex flex-col border-r border-slate-100 z-50 lg:translate-x-0 transform transition-transform duration-300">
+            <div x-show="open"   @click="open = false" class="fixed inset-0 bg-black/40 lg:hidden z-40"></div>
             <div class="p-10 text-2xl font-black tracking-tighter italic uppercase text-blue-900">
                 Elegy<span class="text-blue-600">.</span>
             </div>
@@ -95,6 +96,10 @@
         </aside>
 
         <main class="flex-1">
+            <button @click="open = !open"
+                    class="lg:hidden fixed top-6 left-6 z-50 bg-white shadow-lg p-3 rounded-xl border border-slate-100">
+                <i class="ph ph-list text-2xl"></i>
+            </button>
              <section class="relative h-screen flex flex-col lg:flex-row items-stretch overflow-hidden bg-white">
                 <div class="w-full lg:w-1/2 flex items-center justify-center p-12 lg:p-24 z-20 bg-white">
                     <div class="max-w-xl">
